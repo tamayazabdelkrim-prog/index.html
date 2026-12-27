@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamayaz Bijoux & Accessoires | كتالوج المجوهرات الفاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #7a0f20;
+      --burgundy-dark: #4f0813;
+      --gold: #c9972c;
+      --gold-light: #e8d5a7;
+      --bg: #fdfaf5;
+      --text: #221c1d;
+      --muted: #665a5c;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 90px;
+    }
+
+    /* الشريط العلوي */
+    .top-bar {
+      background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy));
+      color: var(--gold-light);
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* الرأس */
+    header {
+      background: var(--white);
+      text-align: center;
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid rgba(201, 151, 44, 0.25);
+      box-shadow: 0 2px 10px rgba(79, 8, 19, 0.05);
+    }
+
+    .brand-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .guarantee-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: linear-gradient(135deg, #d4a437, #b5821c);
+      color: var(--white);
+      padding: 3px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(201, 151, 44, 0.3);
+    }
+
+    /* قسم الترحيب */
+    .hero {
+      max-width: 960px;
+      margin: 16px auto 10px;
+      padding: 20px 18px;
+      background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy));
+      color: var(--white);
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(122, 15, 32, 0.18);
+    }
+
+    .hero-wrap {
+      padding: 0 14px;
+    }
+
+    .hero h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      color: #f8efe0;
+      margin-bottom: 12px;
+    }
+
+    .hero-features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero-features span {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(232, 213, 167, 0.35);
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    /* أزرار التصفية */
+    .filters {
+      max-width: 960px;
+      margin: 16px auto 12px;
+      padding: 0 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      font-family: 'Cairo', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      border: 1px solid var(--gold-light);
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #d4a437, #b5821c);
+      color: var(--white);
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(201, 151, 44, 0.35);
+    }
+
+    /* شبكة المنتجات */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 6px 14px 20px;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 14px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid rgba(201, 151, 44, 0.28);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(34, 28, 29, 0.06);
+      transition: transform 0.2s ease;
+    }
+
+    .product-card.hidden {
+      display: none;
+    }
+
+    .image-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #f5efe6;
+      overflow: hidden;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: linear-gradient(135deg, #d4a437, #b5821c);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 50px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      text-align: center;
+    }
+
+    .product-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .product-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex-grow: 1;
+    }
+
+    .price-pill {
+      display: inline-block;
+      margin: 0 auto 10px;
+      background: var(--burgundy);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 3px 14px;
+      border-radius: 8px;
+    }
+
+    .order-btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      background: linear-gradient(135deg, #d4a437, #b5821c);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 8px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(201, 151, 44, 0.3);
+    }
+
+    /* بطاقات الثقة */
+    .trust-grid {
+      max-width: 960px;
+      margin: 8px auto 20px;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .trust-card {
+      background: var(--white);
+      border: 1px solid rgba(201, 151, 44, 0.28);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .trust-card .icon {
+      font-size: 1.35rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 12px 16px;
+    }
+
+    /* الشريط السفلي الثابت */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 1px solid rgba(201, 151, 44, 0.35);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+      z-index: 100;
+    }
+
+    .sticky-text {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .sticky-btn {
+      text-decoration: none;
+      background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy));
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ✨ توصيل لجميع الولايات والدفع عند الاستلام | تغليف فاخر وأنيق ✨
+  </div>
+
+  <header>
+    <div class="brand-name">Tamayaz Bijoux & Accessoires</div>
+    <div class="guarantee-badge">💛 PLAQUÉ OR GARANTI</div>
+  </header>
+
+  <div class="hero-wrap">
+    <section class="hero">
+      <h1>مجوهرات راقية مطلية بالذهب</h1>
+      <p>تشكيلة فاخرة من البارور، التريو، المسايس والمسيبعات بضمان الجودة وأسعار تنافسية</p>
+      <div class="hero-features">
+        <span>🚚 توصيل سريع</span>
+        <span>🎁 علبة فاخرة للإهداء</span>
+        <span>💵 الدفع عند الاستلام</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- أزرار التصفية -->
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">الكل (9)</button>
+    <button class="filter-btn" onclick="filterProducts('parure', this)">أطقم بارير (2)</button>
+    <button class="filter-btn" onclick="filterProducts('trio', this)">أطقم تريو (5)</button>
+    <button class="filter-btn" onclick="filterProducts('msayes', this)">مسايس ومسيبعات (2)</button>
+  </div>
+
+  <main class="container">
+    <h2 class="section-heading">✨ تصفح تشكيلتنا الفاخرة ✨</h2>
+
+    <div class="products-grid">
+
+      <!-- منتج 1 -->
+      <article class="product-card" data-category="msayes">
+        <div class="image-box">
+          <span class="badge">ضمان 10 سنوات</span>
+          <img src="1.jpg" alt="مسايس بلاكي أور ضمان 10 سنوات" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">مسايس بلاكي أور</h3>
+          <p class="product-desc">لمعان ذهبي فاخر وجودة عالية بضمان 10 سنوات</p>
+          <div class="price-pill">1500 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 2 -->
+      <article class="product-card" data-category="trio">
+        <div class="image-box">
+          <span class="badge">تريو فاخر</span>
+          <img src="2.jpg" alt="تريو Trio Duo D'or مرصع بالزركون" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">تريو Trio Duo D'or</h3>
+          <p class="product-desc">مرصع بالزركون (دايماند أو ملون) — سلسلة + خاتم + أقراط</p>
+          <div class="price-pill">1800 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 3 -->
+      <article class="product-card" data-category="trio">
+        <div class="image-box">
+          <span class="badge">موديل إيفورا</span>
+          <img src="3.jpg" alt="تريو إيفورا مينا تركواز" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">تريو إيفورا مينا تركواز</h3>
+          <p class="product-desc">تصميم عصري راقٍ بتفاصيل بيضاء وتركواز — 3 قطع</p>
+          <div class="price-pill">1800 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 4 -->
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">بارير رقم 1</span>
+          <img src="4.jpg" alt="بارير فاخر رقم 1" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">بارير فاخر رقم 1</h3>
+          <p class="product-desc">عقد مضفور فخم + أقراط + سوار للمناسبات والأعراس</p>
+          <div class="price-pill">4900 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 5 -->
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">بارير رقم 2</span>
+          <img src="5.jpg" alt="بارير فيونكة فاخر رقم 2" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">بارير فيونكة رقم 2</h3>
+          <p class="product-desc">طقم كامل 4 قطع (عقد + سوار + خاتم + أقراط) بتصميم أنيق</p>
+          <div class="price-pill">4200 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 6 -->
+      <article class="product-card" data-category="msayes">
+        <div class="image-box">
+          <span class="badge">ضمان 10 سنوات • فرنسي</span>
+          <img src="6.jpg" alt="مسيبعات بلاكاج فرنسي ضمان 10 سنوات" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">مسيبعات بلاكاج فرنسي</h3>
+          <p class="product-desc">بلاكاج ميتود فرونسي أصلي بضمان 10 سنوات</p>
+          <div class="price-pill">7900 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 7 -->
+      <article class="product-card" data-category="trio">
+        <div class="image-box">
+          <span class="badge">تريو راقٍ</span>
+          <img src="7.jpg" alt="تريو ذهبي فاخر بحجر أسود" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">تريو ذهبي بحجر أسود</h3>
+          <p class="product-desc">تصميم أنيق وفريد بلمعة فاخرة — سلسلة + خاتم + أقراط</p>
+          <div class="price-pill">1800 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 8 -->
+      <article class="product-card" data-category="trio">
+        <div class="image-box">
+          <span class="badge">أونيكس أسود</span>
+          <img src="8.jpg" alt="تريو أونيكس أسود موديل Messika" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">تريو أونيكس Messika</h3>
+          <p class="product-desc">مرصع بحجر زركون أسود لامع بتشطيب دقيق — 3 قطع</p>
+          <div class="price-pill">1800 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 9 -->
+      <article class="product-card" data-category="trio">
+        <div class="image-box">
+          <span class="badge">تريو زركون</span>
+          <img src="9.jpg" alt="تريو سلسلة وحلقة مرصع بالزركون" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">تريو حلقة الزركون</h3>
+          <p class="product-desc">تصميم سلسلة وحلقة مرصعة ببريق الزركون — 3 قطع</p>
+          <div class="price-pill">1800 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <section class="trust-grid">
+    <div class="trust-card">
+      <span class="icon">💛</span>
+      Plaqué Or مضمون
+    </div>
+    <div class="trust-card">
+      <span class="icon">🎁</span>
+      علبة فاخرة للإهداء
+    </div>
+    <div class="trust-card">
+      <span class="icon">⚡</span>
+      طلب سريع ومباشر
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Tamayaz Bijoux & Accessoires — جميع الحقوق محفوظة
+  </footer>
+
+  <div class="sticky-bar">
+    <div class="sticky-text">اطلب أي منتج مباشرة عبر تيليغرام</div>
+    <a href="https://t.me/TamayazBoutiqueBot" class="sticky-btn">🛒 تواصل معنا الآن</a>
+  </div>
+
+  <script>
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
