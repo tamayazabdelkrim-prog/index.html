@@ -1,6 +1,974 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+<head><!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamayaz Bijoux & Accessoires | كتالوج المجوهرات الفاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #7a0f20;
+      --burgundy-dark: #4f0813;
+      --gold: #c9972c;
+      --gold-light: #e8d5a7;
+      --bg: #fdfaf5;
+      --text: #221c1d;
+      --muted: #665a5c;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 90px;
+    }
+
+    /* الشريط العلوي */
+    .top-bar {
+      background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy));
+      color: var(--gold-light);
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* الرأس */
+    header {
+      background: var(--white);
+      text-align: center;
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid rgba(201, 151, 44, 0.25);
+      box-shadow: 0 2px 10px rgba(79, 8, 19, 0.05);
+    }
+
+    .brand-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .guarantee-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: linear-gradient(135deg, #d4a437, #b5821c);
+      color: var(--white);
+      padding: 3px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(201, 151, 44, 0.3);
+    }
+
+    /* قسم الترحيب */
+    .hero {
+      max-width: 960px;
+      margin: 16px auto 10px;
+      padding: 20px 18px;
+      background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy));
+      color: var(--white);
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(122, 15, 32, 0.18);
+    }
+
+    .hero-wrap {
+      padding: 0 14px;
+    }
+
+    .hero h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      color: #f8efe0;
+      margin-bottom: 12px;
+    }
+
+    .hero-features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero-features span {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(232, 213, 167, 0.35);
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    /* أزرار التصفية */
+    .filters {
+      max-width: 960px;
+      margin: 16px auto 12px;
+      padding: 0 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      font-family: 'Cairo', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      border: 1px solid var(--gold-light);
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #d4a437, #b5821c);
+      color: var(--white);
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(201, 151, 44, 0.35);
+    }
+
+    /* شبكة المنتجات */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 6px 14px 20px;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 14px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid rgba(201, 151, 44, 0.28);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(34, 28, 29, 0.06);
+      transition: transform 0.2s ease;
+    }
+
+    .product-card.hidden {
+      display: none;
+    }
+
+    .image-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #f5efe6;
+      overflow: hidden;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: linear-gradient(135deg, #d4a437, #b5821c);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 50px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      text-align: center;
+    }
+
+    .product-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .product-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex-grow: 1;
+    }
+
+    .price-pill {
+      display: inline-block;
+      margin: 0 auto 10px;
+      background: var(--burgundy);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 3px 14px;
+      border-radius: 8px;
+    }
+
+    .order-btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      background: linear-gradient(135deg, #d4a437, #b5821c);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 8px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(201, 151, 44, 0.3);
+    }
+
+    /* بطاقات الثقة */
+    .trust-grid {
+      max-width: 960px;
+      margin: 8px auto 20px;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .trust-card {
+      background: var(--white);
+      border: 1px solid rgba(201, 151, 44, 0.28);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .trust-card .icon {
+      font-size: 1.35rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 12px 16px;
+    }
+
+    /* الشريط السفلي الثابت */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 1px solid rgba(201, 151, 44, 0.35);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+      z-index: 100;
+    }
+
+    .sticky-text {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .sticky-btn {
+      text-decoration: none;
+      background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy));
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ✨ توصيل لـ 69 ولاية والدفع عند الاستلام | تغليف فاخر وأنيق ✨
+  </div>
+
+  <header>
+    <div class="brand-name">Tamayaz Bijoux & Accessoires</div>
+    <div class="guarantee-badge">💛 PLAQUÉ OR GARANTI</div>
+  </header>
+
+  <div class="hero-wrap">
+    <section class="hero">
+      <h1>مجوهرات راقية مطلية بالذهب</h1>
+      <p>تشكيلة فاخرة من الأساور والخواتم، البارور، التريو، المسايس والمسيبعات بضمان الجودة وأسعار تنافسية</p>
+      <div class="hero-features">
+        <span>🚚 توصيل سريع</span>
+        <span>🎁 علبة فاخرة للإهداء</span>
+        <span>💵 الدفع عند الاستلام</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- أزرار التصفية -->
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">الكل (41)</button>
+    <button class="filter-btn" onclick="filterProducts('bracelets', this)">أساور وخواتم (12)</button>
+    <button class="filter-btn" onclick="filterProducts('parure', this)">أطقم بارير (13)</button>
+    <button class="filter-btn" onclick="filterProducts('bagues', this)">خواتم (9)</button>
+    <button class="filter-btn" onclick="filterProducts('trio', this)">أطقم تريو (5)</button>
+    <button class="filter-btn" onclick="filterProducts('msayes', this)">مسايس ومسيبعات (2)</button>
+  </div>
+
+  <main class="container">
+    <h2 class="section-heading">✨ تصفح تشكيلتنا الفاخرة ✨</h2>
+
+    <div class="products-grid">
+
+      <!-- الدفعة الجديدة من الأساور والخواتم (BR-10 إلى BR-15) -->
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-15</span>
+          <img src="Br13.jpg" alt="طقم سوار وخاتم الوردة الذهبية BR-15" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم سوار وخاتم الوردة الذهبية BR-15</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم فاخر مزيّن بوردة ذهبية بارزة — سوار + خاتم</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-14</span>
+          <img src="br12.jpg" alt="طقم سوار وخاتم بتصميم دمعة مفرّغ BR-14" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم سوار وخاتم دمعة مفرّغ BR-14</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم مفرّغ راقٍ مرصّع بأحجار سوداء لامعة — سوار + خاتم</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-13</span>
+          <img src="br11.jpg" alt="طقم سوار وخاتم ذهبي مرصّع BR-13" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم سوار وخاتم ذهبي مرصّع BR-13</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم فخم مرصّع ببريق الزركون — سوار + خاتم</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-12</span>
+          <img src="br10.jpg" alt="سوار ذهبي فاخر بتصميم عصري BR-12" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">سوار ذهبي فاخر BR-12</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم عصري أنيق ولمعان ذهبي راقٍ</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-11</span>
+          <img src="br09.jpg" alt="طقم أساور وخواتم ذهبي فاخر BR-11" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم سوار وخاتم ذهبي فاخر BR-11</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم تقليدي راقٍ ومزخرف — سوار + خاتم</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-10</span>
+          <img src="br08.jpg" alt="طقم سوار وخاتم ذهبي منقوش BR-10" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم سوار وخاتم ذهبي منقوش BR-10</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم منقوش أنيق ولمعان فاخر — سوار + خاتم</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- قسم الأساور والخواتم (BR-01 إلى BR-07) -->
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-01</span>
+          <img src="Br01.jpg" alt="طقم سوار وخاتم ذهبي بحجر أسود BR-01" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم سوار وخاتم ذهبي BR-01</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم أنيق مزيّن بحجر أسود فاخر — سوار + خاتم</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-02</span>
+          <img src="Br2.jpg" alt="طقم سوار وخاتم ذهبي بنقش راقٍ BR-02" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم سوار وخاتم ذهبي BR-02</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم ناعم ولمعان ذهبي راقٍ — سوار + خاتم</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-03</span>
+          <img src="Br3.jpg" alt="طقم سوار وخاتم ذهبي كلاسيكي BR-03" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم سوار وخاتم ذهبي BR-03</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم كلاسيكي أنيق مزيّن بحجر داكن — سوار + خاتم</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-05</span>
+          <img src="Br5.jpg" alt="طقم سوار وخاتم ذهبي هندسي BR-05" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم سوار وخاتم ذهبي BR-05</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم عصري ولمسة هندسية فاخرة — سوار + خاتم</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-06</span>
+          <img src="Br6.jpg" alt="طقم سوار وخاتم ذهبي عصري BR-06" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم سوار وخاتم ذهبي BR-06</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم راقٍ يناسب الإطلالات اليومية والمناسبات — سوار + خاتم</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bracelets">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-07</span>
+          <img src="Br7.jpg" alt="طقم سوار وخاتم ذهبي بحجر مربع BR-07" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم سوار وخاتم ذهبي BR-07</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم فخم مزيّن بحجر أسود أنيق — سوار + خاتم</p>
+          <div class="price-pill">1400 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- أطقم البارور المضافة حديثاً (PR-10 و PR-11) -->
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">الرمز: PR-10</span>
+          <img src="pr10.jpg" alt="طقم بارير مضفور بالأحجار الملونة PR-10" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم بارير مضفور بالأحجار الملونة PR-10</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم مضفور أنيق وأطراف مرصّعة بأحجار ملونة لامعة — عقد + سوار + أقراط</p>
+          <div class="price-pill">3200 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">الرمز: PR-11</span>
+          <img src="pr11.jpg" alt="طقم بارير الوردة المضفور PR-11" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم بارير الوردة المضفور PR-11</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم مضفور راقي ومزيّن بوردة مرصّعة بالأحجار اللامعة — عقد + سوار + أقراط</p>
+          <div class="price-pill">3200 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- قسم أطقم البارور الجديدة (PR-01 إلى PR-07 و BR-08 و BR-09) -->
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">الرمز: PR-01</span>
+          <img src="photo_2026-10-11_14-34-23.jpg" alt="طقم بارير فاخر PR-01" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم بارير فاخر PR-01</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) مرصّع بأحجار ملونة ولامعة — سلسلة بقلادة + أقراط + خاتم</p>
+          <div class="price-pill">1900 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">الرمز: PR-02</span>
+          <img src="photo_2026-10-11_15-41-18.jpg" alt="طقم بارير مضفور PR-02" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم بارير مضفور PR-02</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم مضفور راقي ومزيّن بوردة مرصّعة — عقد + سوار + أقراط</p>
+          <div class="price-pill">3200 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">الرمز: PR-03</span>
+          <img src="photo_2026-10-11_13-29-23.jpg" alt="طقم بارير دائري PR-03" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم بارير دائري PR-03</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم دائري عصري مرصّع بأحجار ملونة — 4 قطع (سلسلة + سوار + خاتم + أقراط)</p>
+          <div class="price-pill">2600 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">الرمز: PR-04</span>
+          <img src="photo_2026-10-11_14-50-56.jpg" alt="طقم بارير مضفور PR-04" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم بارير مضفور PR-04</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم مضفور راقي ومزيّن بأحجار ملونة لامعة — عقد + سوار + أقراط</p>
+          <div class="price-pill">3200 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">الرمز: PR-05</span>
+          <img src="photo_2026-10-12_18-07-58.jpg" alt="طقم بارير فاخر PR-05" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم بارير فاخر PR-05</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم دائري مفرّغ مرصّع بأحجار ملونة لامعة — 4 قطع</p>
+          <div class="price-pill">2500 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">الرمز: PR-06</span>
+          <img src="photo_2026-10-14_17-06-45.jpg" alt="طقم بارير فاخر PR-06" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم بارير فاخر PR-06</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم كرات وورود ذهبية راقية — 4 قطع (عقد + سوار + خاتم + أقراط)</p>
+          <div class="price-pill">3200 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">الرمز: PR-07</span>
+          <img src="photo_2026-11-03_15-06-30.jpg" alt="بارير شلال السلطانة PR-07" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">بارير شلال السلطانة PR-07</h3>
+          <p class="product-desc">بلاكيور سوبر لوكس (Plaqué Or Garanti) بتصميم شلال السلطانة الفخم مرصّع بالأحجار اللامعة — 4 قطع</p>
+          <div class="price-pill">3900 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-08</span>
+          <img src="photo_2026-11-03_15-52-18.jpg" alt="طقم اللويز العثماني BR-08" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم اللويز العثماني BR-08</h3>
+          <p class="product-desc">طقم تقليدي فاخر (Parure Louiz) مطلي بالذهب للمناسبات والأعراس — 4 قطع (سلسلة بقلادة + سوار عريض + خاتم + أقراط)</p>
+          <div class="price-pill">3200 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">الرمز: BR-09</span>
+          <img src="photo_2026-10-11_12-24-08%20(2).jpg" alt="طقم تقليدي فاخر BR-09" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">طقم تقليدي فاخر BR-09</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم فاخر للمناسبات والأعراس — 4 قطع (سلسلة بقلادة + سوار + خاتم + أقراط)</p>
+          <div class="price-pill">3200 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- قسم الخواتم (BG-01 إلى BG-09) -->
+      <article class="product-card" data-category="bagues">
+        <div class="image-box">
+          <span class="badge">الرمز: BG-01</span>
+          <img src="bg01.jpg" alt="خاتم فاخر مطلي بالذهب BG-01" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">خاتم فاخر BG-01</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم دائري ملكي راقي مرصّع بأحجار لامعة</p>
+          <div class="price-pill">850 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bagues">
+        <div class="image-box">
+          <span class="badge">الرمز: BG-02</span>
+          <img src="bg02.jpg" alt="خاتم فاخر مطلي بالذهب BG-02" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">خاتم فاخر BG-02</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم أنيق ولمعان فاخر</p>
+          <div class="price-pill">850 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bagues">
+        <div class="image-box">
+          <span class="badge">الرمز: BG-03</span>
+          <img src="bg03.jpg" alt="خاتم فاخر مطلي بالذهب BG-03" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">خاتم فاخر BG-03</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم أنيق ولمعان فاخر</p>
+          <div class="price-pill">850 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bagues">
+        <div class="image-box">
+          <span class="badge">الرمز: BG-04</span>
+          <img src="bg04.jpg" alt="خاتم فاخر مطلي بالذهب BG-04" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">خاتم فاخر BG-04</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم أنيق ولمعان فاخر</p>
+          <div class="price-pill">850 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bagues">
+        <div class="image-box">
+          <span class="badge">الرمز: BG-05</span>
+          <img src="bg05.jpg" alt="خاتم فاخر مطلي بالذهب BG-05" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">خاتم فاخر BG-05</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم أنيق ولمعان فاخر</p>
+          <div class="price-pill">850 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bagues">
+        <div class="image-box">
+          <span class="badge">الرمز: BG-06</span>
+          <img src="bg06.jpg" alt="خاتم فاخر مطلي بالذهب BG-06" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">خاتم فاخر BG-06</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم أنيق ولمعان فاخر</p>
+          <div class="price-pill">850 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bagues">
+        <div class="image-box">
+          <span class="badge">الرمز: BG-07</span>
+          <img src="bg07.jpg" alt="خاتم فاخر مطلي بالذهب BG-07" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">خاتم فاخر BG-07</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم أنيق ولمعان فاخر</p>
+          <div class="price-pill">850 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bagues">
+        <div class="image-box">
+          <span class="badge">الرمز: BG-08</span>
+          <img src="bg08.jpg" alt="خاتم فاخر مطلي بالذهب BG-08" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">خاتم فاخر BG-08</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم أنيق ولمعان فاخر</p>
+          <div class="price-pill">850 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bagues">
+        <div class="image-box">
+          <span class="badge">الرمز: BG-09</span>
+          <img src="bg09.jpg" alt="خاتم فاخر مطلي بالذهب BG-09" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">خاتم فاخر BG-09</h3>
+          <p class="product-desc">مطلي بالذهب (Plaqué Or Garanti) بتصميم أنيق ولمعان فاخر</p>
+          <div class="price-pill">850 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 1 -->
+      <article class="product-card" data-category="msayes">
+        <div class="image-box">
+          <span class="badge">ضمان 10 سنوات</span>
+          <img src="1.jpg" alt="مسايس بلاكي أور ضمان 10 سنوات" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">مسايس بلاكي أور</h3>
+          <p class="product-desc">لمعان ذهبي فاخر وجودة عالية بضمان 10 سنوات</p>
+          <div class="price-pill">1500 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 2 -->
+      <article class="product-card" data-category="trio">
+        <div class="image-box">
+          <span class="badge">تريو فاخر</span>
+          <img src="2.jpg" alt="تريو Trio Duo D'or مرصع بالزركون" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">تريو Trio Duo D'or</h3>
+          <p class="product-desc">مرصع بالزركون (دايماند أو ملون) — سلسلة + خاتم + أقراط</p>
+          <div class="price-pill">1800 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 3 -->
+      <article class="product-card" data-category="trio">
+        <div class="image-box">
+          <span class="badge">موديل إيفورا</span>
+          <img src="3.jpg" alt="تريو إيفورا مينا تركواز" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">تريو إيفورا مينا تركواز</h3>
+          <p class="product-desc">تصميم عصري راقٍ بتفاصيل بيضاء وتركواز — 3 قطع</p>
+          <div class="price-pill">1800 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 4 -->
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">بارير رقم 1</span>
+          <img src="4.jpg" alt="بارير فاخر رقم 1" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">بارير فاخر رقم 1</h3>
+          <p class="product-desc">عقد مضفور فخم + أقراط + سوار للمناسبات والأعراس</p>
+          <div class="price-pill">4900 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 5 -->
+      <article class="product-card" data-category="parure">
+        <div class="image-box">
+          <span class="badge">بارير رقم 2</span>
+          <img src="5.jpg" alt="بارير فيونكة فاخر رقم 2" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">بارير فيونكة رقم 2</h3>
+          <p class="product-desc">طقم كامل 4 قطع (عقد + سوار + خاتم + أقراط) بتصميم أنيق</p>
+          <div class="price-pill">4200 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 6 -->
+      <article class="product-card" data-category="msayes">
+        <div class="image-box">
+          <span class="badge">ضمان 10 سنوات • فرنسي</span>
+          <img src="6.jpg" alt="مسيبعات بلاكاج فرنسي ضمان 10 سنوات" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">مسيبعات بلاكاج فرنسي</h3>
+          <p class="product-desc">بلاكاج ميتود فرونسي أصلي بضمان 10 سنوات</p>
+          <div class="price-pill">7900 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 7 -->
+      <article class="product-card" data-category="trio">
+        <div class="image-box">
+          <span class="badge">تريو راقٍ</span>
+          <img src="7.jpg" alt="تريو ذهبي فاخر بحجر أسود" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">تريو ذهبي بحجر أسود</h3>
+          <p class="product-desc">تصميم أنيق وفريد بلمعة فاخرة — سلسلة + خاتم + أقراط</p>
+          <div class="price-pill">1800 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 8 -->
+      <article class="product-card" data-category="trio">
+        <div class="image-box">
+          <span class="badge">أونيكس أسود</span>
+          <img src="8.jpg" alt="تريو أونيكس أسود موديل Messika" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">تريو أونيكس Messika</h3>
+          <p class="product-desc">مرصع بحجر زركون أسود لامع بتشطيب دقيق — 3 قطع</p>
+          <div class="price-pill">1800 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+      <!-- منتج 9 -->
+      <article class="product-card" data-category="trio">
+        <div class="image-box">
+          <span class="badge">تريو زركون</span>
+          <img src="9.jpg" alt="تريو سلسلة وحلقة مرصع بالزركون" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="product-title">تريو حلقة الزركون</h3>
+          <p class="product-desc">تصميم سلسلة وحلقة مرصعة ببريق الزركون — 3 قطع</p>
+          <div class="price-pill">1800 دج</div>
+          <a href="https://t.me/TamayazBoutiqueBot" class="order-btn">🛍️ اطلب عبر تيليغرام</a>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <section class="trust-grid">
+    <div class="trust-card">
+      <span class="icon">💛</span>
+      Plaqué Or مضمون
+    </div>
+    <div class="trust-card">
+      <span class="icon">🎁</span>
+      علبة فاخرة للإهداء
+    </div>
+    <div class="trust-card">
+      <span class="icon">⚡</span>
+      طلب سريع ومباشر
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Tamayaz Bijoux & Accessoires — جميع الحقوق محفوظة
+  </footer>
+
+  <div class="sticky-bar">
+    <div class="sticky-text">اطلب أي منتج مباشرة عبر تيليغرام</div>
+    <a href="https://t.me/TamayazBoutiqueBot" class="sticky-btn">🛒 تواصل معنا الآن</a>
+  </div>
+
+  <script>
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tamayaz Bijoux & Accessoires | كتالوج المجوهرات الفاخرة</title>
